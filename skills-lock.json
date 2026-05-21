@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "polarish": {
+      "source": "maker-or/skills",
+      "sourceType": "github",
+      "skillPath": "skills/polarish/SKILL.md",
+      "computedHash": "9205926015039060d16e4b39ba91e6be38d4970f3b442748ccae3a441b580cc0"
+    }
+  }
+}

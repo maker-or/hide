@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hide - AI Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app" class="app-container">
+      <!-- Input Section (Search Bar style) -->
+      <header class="search-header">
+        <div class="search-icon-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <input 
+          type="text" 
+          id="prompt-input" 
+          placeholder="Ask AI companion anything... (Ctrl+K to toggle)" 
+          autocomplete="off" 
+          spellcheck="false" 
+          autofocus
+        />
+        <div id="loader" class="loader-spinner hidden"></div>
+      </header>
+
+      <!-- Chat / Content Area -->
+      <main id="chat-area" class="chat-container">
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state">
+          <div class="logo-mark">H</div>
+          <h2>What can I help you build or explain?</h2>
+          <p class="subtitle">A fast, minimal AI assistant powered by Polarish.</p>
+          
+          <div class="quick-tips">
+            <div class="tip-item">
+              <span class="key">Ctrl</span> + <span class="key">K</span>
+              <span class="tip-desc">Toggle Chat Window</span>
+            </div>
+            <div class="tip-item">
+              <span class="key">Ctrl</span> + <span class="key">N</span>
+              <span class="tip-desc">New Clean Thread</span>
+            </div>
+            <div class="tip-item">
+              <span class="key">Ctrl</span> + <span class="key">H</span>
+              <span class="tip-desc">Show Chat History</span>
+            </div>
+            <div class="tip-item">
+              <span class="key">Esc</span>
+              <span class="tip-desc">Hide Window</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message List -->
+        <div id="message-list" class="message-list hidden"></div>
+      </main>
+
+      <!-- History Panel (Drawer overlay) -->
+      <div id="history-drawer" class="history-drawer hidden">
+        <div class="drawer-header">
+          <h3>Recent Conversations</h3>
+          <span class="drawer-close-hint">Press <kbd class="key">Esc</kbd> to close</span>
+        </div>
+        <div id="history-list" class="history-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Status Bar Footer -->
+      <footer class="status-bar">
+        <div class="status-left">
+          <span class="status-pill connected" id="connection-status">Polarish Ready</span>
+          <span class="current-thread-title" id="thread-title">New Conversation</span>
+        </div>
+        <div class="status-right">
+          <div class="hint-key"><span>ctrl+n</span> new</div>
+          <div class="hint-key"><span>ctrl+h</span> history</div>
+          <div class="hint-key"><span>esc</span> hide</div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/renderer.ts"></script>
+  </body>
+</html>
+
